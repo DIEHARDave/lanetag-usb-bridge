@@ -3,7 +3,7 @@
   <img alt="LaneTag USB bridge" src="docs/logo/lanetag-usb-bridge-logo.svg" width="540">
 </picture>
 
-# LaneTag USB bridge (lanetag-usb-bridge)
+# LaneTag Station USB (lanetag-usb-bridge)
 
 > **Parts:** the printers, boards, readers and other gear that go with this project are listed at [projects.die-hard.net/gear](https://projects.die-hard.net/gear) (Amazon affiliate links).
 
@@ -13,12 +13,13 @@ It runs on ESP32 boards (classic, S2, S3, C3, C6) and on the Seeed XIAO
 SAMD21 and XIAO RP2350. The computer sees one thing whichever board and
 chip are used: **a PN532 on a serial port**. Software that already works
 with a PN532 over UART works with the bridge unchanged: libnfc, nfcpy,
-lanetag-nfc, the Adafruit/Seeed PN532 libraries, and so on.
+LaneTag for Klipper, the Adafruit/Seeed PN532 libraries, and so on.
 
 Part of the LaneTag family, next to
-[lanetag-nfc](https://github.com/DIEHARDave/lanetag-nfc) (the printer plugin,
-LaneTag USB) and [LaneTag](https://github.com/DIEHARDave/LaneTag) (the ESP32
-Wi-Fi reader). This project was called `rfidnfc2usb_bridge`, and
+[LaneTag for Klipper](https://github.com/DIEHARDave/lanetag-nfc) (the printer
+plugin, lanetag-nfc), [LaneTag Station Wi-Fi](https://github.com/DIEHARDave/LaneTag)
+(the ESP32 Wi-Fi reader) and the LaneTag App (planned). This project was
+called LaneTag USB bridge, `rfidnfc2usb_bridge` before that and
 `esp32_rfidnfc2usb_bridge` before that; the old GitHub URLs redirect here.
 The bridge's own protocol is unchanged: it still answers as
 `RFIDNFC2USB`, so existing boards and `tools/bridgectl.py` keep working.
@@ -42,7 +43,7 @@ The bridge's own protocol is unchanged: it still answers as
 > PN5180 emulation has not been run on hardware yet. It passes the native
 > tests ([test/native](test/native)), and FF_NFC (then zmod_nfc) read and
 > decoded a mock tag through it over a pseudo-terminal. Its drivers come from
-> [LaneTag](https://github.com/DIEHARDave/LaneTag), where
+> [LaneTag Station Wi-Fi](https://github.com/DIEHARDave/LaneTag), where
 > they have not been run on hardware either. All seven board builds
 > compile.
 >
@@ -152,7 +153,7 @@ settings take GPIO numbers:
   UART pins (SDA is TX, SCL is RX), so set both switches OFF, power the
   PN532 off and on (it reads its switches only at power-up), and set the
   UART RX/TX to the GPIOs SDA/SCL were on (or move the two wires to the
-  default UART pins). With [LaneTag](https://github.com/DIEHARDave/LaneTag),
+  default UART pins). With [LaneTag Station Wi-Fi](https://github.com/DIEHARDave/LaneTag),
   two PN532 V3 boards held SCL low and were never found on I2C on an
   Ideaspark "ESP32 OLED 0.96" (classic ESP32), and both worked over UART.
   The PN532's SPI mode (switch 1 OFF, switch 2 ON) is not supported.
@@ -213,7 +214,7 @@ Point the software at the serial port as you would for a PN532 on UART at
 
 | Software | Setting |
 |---|---|
-| [lanetag-nfc](https://github.com/DIEHARDave/lanetag-nfc#usb-bridge-for-pn532-rc522-and-pn5180) (Klipper printers: Flashforge on Zmod or Kiln OS, FLSUN T1, others) | `reader: auto` or `reader: pn532` (finds `303A` and CP210x/CH340 ports itself), or `device: /dev/ttyACM0` |
+| [LaneTag for Klipper](https://github.com/DIEHARDave/lanetag-nfc#usb-bridge-for-pn532-rc522-and-pn5180) (lanetag-nfc; Klipper printers: Flashforge on Zmod or Kiln OS, FLSUN T1, others) | `reader: auto` or `reader: pn532` (finds `303A` and CP210x/CH340 ports itself), or `device: /dev/ttyACM0` |
 | libnfc | `device.connstring = "pn532_uart:/dev/ttyACM0"` (Windows: `pn532_uart:COM6`) |
 | nfcpy | `tty:ACM0:pn532` (Linux), `tty:usbmodem1101:pn532` (macOS), `com:COM6:pn532` (Windows) |
 | Adafruit_PN532 / PN532 (Seeed) | the HSU/UART constructor on that port |
@@ -243,7 +244,7 @@ Not available with these chips: target (card emulation) mode, peer-to-peer
 
 `F2 Iso15693Inventory` and `F4 Iso15693Exchange` read and write ICODE
 SLIX/SLIX2 tags (OpenPrintTag). PN532 software doesn't know these
-commands, so it needs a few lines added to use them. lanetag-nfc's PN532
+commands, so it needs a few lines added to use them. LaneTag for Klipper's PN532
 reader doesn't use them yet.
 
 ## Settings
@@ -296,4 +297,4 @@ make sim && ./sim &          # the emulator on /tmp/bridge-pty for host software
 
 ## License
 
-GPL-3.0, as LaneTag, whose reader drivers this firmware uses.
+GPL-3.0, as LaneTag Station Wi-Fi, whose reader drivers this firmware uses.
