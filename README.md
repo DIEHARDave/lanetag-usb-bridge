@@ -37,11 +37,11 @@ The bridge's own protocol is unchanged: it still answers as
   [docs/protocol.md](docs/protocol.md)).
 
 > **Status:** the PN532 on I2C works on hardware: on an ESP32-C3 on
-> Windows (COM port, no driver), auto-detection found the PN532. FF_NFC's
+> Windows (COM port, no driver), auto-detection found the PN532. LaneTag for Klipper's
 > (then zmod_nfc's) PN532 reader then read an NTAG216 through the bridge
 > (256 bytes in 0.8 s) and decoded its OpenSpool record. The RC522 and
 > PN5180 emulation has not been run on hardware yet. It passes the native
-> tests ([test/native](test/native)), and FF_NFC (then zmod_nfc) read and
+> tests ([test/native](test/native)), and LaneTag for Klipper (then zmod_nfc) read and
 > decoded a mock tag through it over a pseudo-terminal. Its drivers come from
 > [LaneTag Station Wi-Fi](https://github.com/DIEHARDave/LaneTag), where
 > they have not been run on hardware either. All seven board builds
