@@ -1,16 +1,15 @@
-"""Generate the LaneTag USB bridge logos from LaneTag's (the ESP32 Wi-Fi
-reader).
+"""Generate the LaneTag Station USB logos from LaneTag Station Wi-Fi's.
 
 Usage: python make_logo.py LANETAG_LOGO_DIR Poppins-Bold.ttf OUTPUT_DIR
 
 LANETAG_LOGO_DIR is LaneTag's docs/logo (lanetag-logo.svg,
 lanetag-mark.svg). The bridge keeps LaneTag's spool, reader card and ESP32
 board, and a USB plug comes out of the board: the board puts the reader on
-USB. The orange accent becomes purple, and a "BRIDGE" tag sits under the
-wordmark (Poppins Bold, SIL OFL, converted to outlines like LaneTag's).
-LaneTag's canvas and wordmark size are kept, so the family logos line up.
-Needs fontTools. Sister of lanetag-nfc's docs/logo/make_logo.py (teal,
-"USB").
+USB. LaneTag's own tag and Wi-Fi arcs are dropped, the orange accent
+becomes purple, and a "USB" tag sits under the wordmark (Poppins Bold,
+SIL OFL, converted to outlines like LaneTag's). LaneTag's canvas and
+wordmark size are kept, so the family logos line up. Needs fontTools.
+Sister of lanetag-nfc's docs/logo/make_logo.py (teal, "KLIPPER").
 """
 import math
 import os
@@ -157,15 +156,18 @@ def lockup(src_svg, lane_color):
     if 'id="usb-plug"' not in svg:
         raise SystemExit("no esp32 group in " + SRC)
     svg = re.sub(r'(<path id="word-lane" fill=")[^"]+', r"\g<1>" + lane_color, svg)
-    t = tag("BRIDGE")
-    svg = svg.replace("<title>LaneTag</title>", "<title>LaneTag USB bridge (lanetag-usb-bridge)</title>")
+    t = tag("USB")
+    svg = svg.replace("<title>LaneTag</title>", "<title>LaneTag Station USB (lanetag-usb-bridge)</title>")
     return svg.replace("</svg>", t + "\n</svg>")
 
 
 src = open(os.path.join(SRC, "lanetag-logo.svg"), encoding="utf-8").read()
+# LaneTag's own tag and Wi-Fi arcs belong to LaneTag Station Wi-Fi only
+src = re.sub(r'<g id="(?:esp32-tag|wifi)"[^>]*>.*?</g>\n?', "", src, flags=re.S)
+src = re.sub(r"<title>[^<]*</title>", "<title>LaneTag</title>", src)
 for name, lane in (("lanetag-usb-bridge-logo.svg", SLATE_D),
                    ("lanetag-usb-bridge-logo-dark.svg", DARK_TEXT)):
     open(os.path.join(OUT, name), "w", encoding="utf-8").write(lockup(src, lane))
 mark = recolor(open(os.path.join(SRC, "lanetag-mark.svg"), encoding="utf-8").read())
-mark = mark.replace("<title>LaneTag</title>", "<title>LaneTag USB bridge (lanetag-usb-bridge)</title>")
+mark = mark.replace("<title>LaneTag</title>", "<title>LaneTag Station USB (lanetag-usb-bridge)</title>")
 open(os.path.join(OUT, "lanetag-usb-bridge-mark.svg"), "w", encoding="utf-8").write(mark)
