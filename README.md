@@ -3,7 +3,7 @@
   <img alt="LaneTag USB bridge" src="docs/logo/lanetag-usb-bridge-logo.svg" width="540">
 </picture>
 
-# LaneTag Station USB (lanetag-usb-bridge)
+# LaneTag Bridge (lanetag-usb-bridge)
 
 > **Parts:** the printers, boards, readers and other gear that go with this project are listed at [projects.die-hard.net/gear](https://projects.die-hard.net/gear) (Amazon affiliate links).
 
@@ -14,6 +14,12 @@ SAMD21 and XIAO RP2350. The computer sees one thing whichever board and
 chip are used: **a PN532 on a serial port**. Software that already works
 with a PN532 over UART works with the bridge unchanged: libnfc, nfcpy,
 LaneTag for Klipper, the Adafruit/Seeed PN532 libraries, and so on.
+
+**When to use it:** if a ready-made USB PN532 reader does what you need,
+buy that; it is usually cheaper and simpler. The bridge is for a reader
+chip that has no USB version (a PN5180, the one that can read ISO 15693
+tags such as OpenPrintTag), or for a reader board and ESP32 you already
+have.
 
 Part of the LaneTag family, next to
 [LaneTag for Klipper](https://github.com/DIEHARDave/lanetag-nfc) (the printer
