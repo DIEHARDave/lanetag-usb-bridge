@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Talk to a LaneTag Bridge (lanetag-usb-bridge) over its serial port: show what it
+"""Talk to a LaneTag Bridge (lanetag-bridge) over its serial port: show what it
 is, change its settings, or print the tags it sees.
 
     python bridgectl.py --port COM6 info

@@ -1,9 +1,9 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/logo/lanetag-usb-bridge-logo-dark.svg">
-  <img alt="LaneTag USB bridge" src="docs/logo/lanetag-usb-bridge-logo.svg" width="540">
+  <img alt="LaneTag Bridge" src="docs/logo/lanetag-usb-bridge-logo.svg" width="540">
 </picture>
 
-# LaneTag Bridge (lanetag-usb-bridge)
+# LaneTag Bridge (lanetag-bridge)
 
 > **Parts:** the printers, boards, readers and other gear that go with this project are listed at [projects.die-hard.net/gear](https://projects.die-hard.net/gear) (Amazon affiliate links).
 
@@ -22,11 +22,12 @@ tags such as OpenPrintTag), or for a reader board and ESP32 you already
 have.
 
 Part of the LaneTag family, next to
-[LaneTag for Klipper](https://github.com/DIEHARDave/lanetag-nfc) (the printer
-plugin, lanetag-nfc), [LaneTag Station Wi-Fi](https://github.com/DIEHARDave/LaneTag)
+[LaneTag for Klipper](https://github.com/DIEHARDave/lanetag-klipper) (the printer
+plugin, lanetag-klipper), [LaneTag Station Wi-Fi](https://github.com/DIEHARDave/LaneTag)
 (the ESP32 Wi-Fi reader) and the LaneTag App (planned). This project was
-called LaneTag USB bridge, `rfidnfc2usb_bridge` before that and
-`esp32_rfidnfc2usb_bridge` before that; the old GitHub URLs redirect here.
+called `lanetag-usb-bridge` (LaneTag USB bridge), `rfidnfc2usb_bridge`
+before that and `esp32_rfidnfc2usb_bridge` before that; the old GitHub URLs
+redirect here.
 The bridge's own protocol is unchanged: it still answers as
 `RFIDNFC2USB`, so existing boards and `tools/bridgectl.py` keep working.
 
@@ -220,7 +221,7 @@ Point the software at the serial port as you would for a PN532 on UART at
 
 | Software | Setting |
 |---|---|
-| [LaneTag for Klipper](https://github.com/DIEHARDave/lanetag-nfc#usb-bridge-for-pn532-rc522-and-pn5180) (lanetag-nfc; Klipper printers: Flashforge on Zmod or Kiln OS, FLSUN T1, others) | `reader: auto` or `reader: pn532` (finds `303A` and CP210x/CH340 ports itself), or `device: /dev/ttyACM0` |
+| [LaneTag for Klipper](https://github.com/DIEHARDave/lanetag-klipper#usb-bridge-for-pn532-rc522-and-pn5180) (lanetag-nfc; Klipper printers: Flashforge on Zmod or Kiln OS, FLSUN T1, others) | `reader: auto` or `reader: pn532` (finds `303A` and CP210x/CH340 ports itself), or `device: /dev/ttyACM0` |
 | libnfc | `device.connstring = "pn532_uart:/dev/ttyACM0"` (Windows: `pn532_uart:COM6`) |
 | nfcpy | `tty:ACM0:pn532` (Linux), `tty:usbmodem1101:pn532` (macOS), `com:COM6:pn532` (Windows) |
 | Adafruit_PN532 / PN532 (Seeed) | the HSU/UART constructor on that port |

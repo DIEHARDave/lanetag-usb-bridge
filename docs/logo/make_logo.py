@@ -157,7 +157,7 @@ def lockup(src_svg, lane_color):
         raise SystemExit("no esp32 group in " + SRC)
     svg = re.sub(r'(<path id="word-lane" fill=")[^"]+', r"\g<1>" + lane_color, svg)
     t = tag("BRIDGE")
-    svg = svg.replace("<title>LaneTag</title>", "<title>LaneTag Bridge (lanetag-usb-bridge)</title>")
+    svg = svg.replace("<title>LaneTag</title>", "<title>LaneTag Bridge (lanetag-bridge)</title>")
     return svg.replace("</svg>", t + "\n</svg>")
 
 
@@ -169,5 +169,5 @@ for name, lane in (("lanetag-usb-bridge-logo.svg", SLATE_D),
                    ("lanetag-usb-bridge-logo-dark.svg", DARK_TEXT)):
     open(os.path.join(OUT, name), "w", encoding="utf-8").write(lockup(src, lane))
 mark = recolor(open(os.path.join(SRC, "lanetag-mark.svg"), encoding="utf-8").read())
-mark = mark.replace("<title>LaneTag</title>", "<title>LaneTag Bridge (lanetag-usb-bridge)</title>")
+mark = mark.replace("<title>LaneTag</title>", "<title>LaneTag Bridge (lanetag-bridge)</title>")
 open(os.path.join(OUT, "lanetag-usb-bridge-mark.svg"), "w", encoding="utf-8").write(mark)
